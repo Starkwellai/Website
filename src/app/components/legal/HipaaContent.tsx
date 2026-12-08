@@ -155,7 +155,7 @@ export function HipaaContent() {
         </p>
         <div className="pl-4 mb-3">
           <p>Starkwell Privacy Officer</p>
-          <p>Email: privacy@starkwell.com</p>
+          <p>Email: privacy@starkwellhealth.com</p>
           <p>Address: Salt Lake City, Utah</p>
         </div>
         <p>
@@ -265,7 +265,7 @@ export function HipaaContent() {
         </p>
         <div className="pl-4">
           <p><strong>Starkwell Privacy Officer</strong></p>
-          <p>Email: privacy@starkwell.com</p>
+          <p>Email: privacy@starkwellhealth.com</p>
           <p>Address: Salt Lake City, Utah</p>
         </div>
       </section>

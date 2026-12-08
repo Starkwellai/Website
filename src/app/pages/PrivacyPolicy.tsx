@@ -328,7 +328,7 @@ export function PrivacyPolicy() {
                     </div>
 
                     <p className="text-sm mt-4">
-                      To exercise these rights, please contact us at privacy@starkwell.com. We will respond to your request within 30 days.
+                      To exercise these rights, please contact us at privacy@starkwellhealth.com. We will respond to your request within 30 days.
                     </p>
                   </section>
 
@@ -411,7 +411,7 @@ export function PrivacyPolicy() {
                     <div className="bg-blue-50 p-4 rounded-lg border border-blue-100">
                       <p className="font-medium mb-3">Starkwell Privacy Team</p>
                       <div className="space-y-1 text-sm">
-                        <p><strong>Email:</strong> privacy@starkwell.com</p>
+                        <p><strong>Email:</strong> privacy@starkwellhealth.com</p>
                         <p><strong>Address:</strong> Salt Lake City, Utah</p>
                       </div>
                     </div>

@@ -88,8 +88,8 @@ export function ProviderLogin() {
 
                 <p className="text-xs text-center text-gray-500">
                   Forgot your password? We don't have automated resets yet — email{" "}
-                  <a href="mailto:provider-support@starkwell.com" className="text-blue-600 hover:underline font-medium">
-                    provider-support@starkwell.com
+                  <a href="mailto:provider-support@starkwellhealth.com" className="text-blue-600 hover:underline font-medium">
+                    provider-support@starkwellhealth.com
                   </a>{" "}
                   and we'll reset it by hand.
                 </p>

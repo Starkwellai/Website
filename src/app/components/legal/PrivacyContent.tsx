@@ -238,7 +238,7 @@ export function PrivacyContent() {
         </p>
         <div className="mt-2 pl-4">
           <p>Starkwell Privacy Department</p>
-          <p>Email: privacy@starkwell.com</p>
+          <p>Email: privacy@starkwellhealth.com</p>
           <p>Address: Salt Lake City, Utah</p>
         </div>
       </section>

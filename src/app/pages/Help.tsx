@@ -98,10 +98,10 @@ export function Help() {
             <Button
               size="lg"
               className="bg-blue-600 hover:bg-blue-700 text-lg px-8"
-              onClick={() => { window.location.href = "mailto:support@starkwell.com"; }}
+              onClick={() => { window.location.href = "mailto:support@starkwellhealth.com"; }}
             >
               <Mail className="mr-2 size-5" />
-              support@starkwell.com
+              support@starkwellhealth.com
             </Button>
           </div>
         </div>

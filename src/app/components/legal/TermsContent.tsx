@@ -151,7 +151,7 @@ export function TermsContent() {
         </p>
         <div className="mt-2 pl-4">
           <p>Starkwell Legal Department</p>
-          <p>Email: legal@starkwell.com</p>
+          <p>Email: legal@starkwellhealth.com</p>
           <p>Address: Salt Lake City, Utah</p>
         </div>
       </section>

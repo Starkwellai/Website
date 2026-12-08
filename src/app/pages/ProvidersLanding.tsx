@@ -322,7 +322,7 @@ export function ProvidersLanding() {
 
                 <div className="bg-blue-100 rounded-lg p-4 text-center">
                   <p className="text-gray-700">
-                    <span className="font-semibold">Questions?</span> Email provider-support@starkwell.com.
+                    <span className="font-semibold">Questions?</span> Email provider-support@starkwellhealth.com.
                   </p>
                 </div>
               </CardContent>

@@ -244,7 +244,7 @@ export function Trust() {
               <ul className="space-y-2 text-sm text-gray-600">
                 <li><button onClick={() => navigate("/about")} className="hover:text-blue-600">About</button></li>
                 <li><button onClick={() => navigate("/trust")} className="hover:text-blue-600">Trust & Safety</button></li>
-                <li><a href="mailto:support@starkwell.com" className="hover:text-blue-600">Contact</a></li>
+                <li><a href="mailto:support@starkwellhealth.com" className="hover:text-blue-600">Contact</a></li>
               </ul>
             </div>
 

@@ -241,7 +241,7 @@ export function HipaaPrivacy() {
                     </p>
                     <div className="bg-blue-50 p-4 rounded-lg border border-blue-100">
                       <p className="font-medium">Privacy Officer - Starkwell</p>
-                      <p className="mt-2">Email: privacy@starkwell.com</p>
+                      <p className="mt-2">Email: privacy@starkwellhealth.com</p>
                       <p>Address: Salt Lake City, Utah</p>
                       <p className="mt-3 text-sm">
                         Office of Civil Rights (OCR)<br />

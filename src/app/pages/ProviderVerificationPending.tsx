@@ -46,8 +46,8 @@ export function ProviderVerificationPending() {
                 <Mail className="size-5 text-blue-600 mt-0.5 shrink-0" />
                 <p className="text-sm text-gray-700">
                   Questions in the meantime? Email{" "}
-                  <a href="mailto:provider-support@starkwell.com" className="text-blue-600 hover:underline font-medium">
-                    provider-support@starkwell.com
+                  <a href="mailto:provider-support@starkwellhealth.com" className="text-blue-600 hover:underline font-medium">
+                    provider-support@starkwellhealth.com
                   </a>
                 </p>
               </div>

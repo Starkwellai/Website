@@ -183,7 +183,7 @@ export function TermsAndConditions() {
                     </p>
                     <div className="bg-blue-50 p-4 rounded-lg border border-blue-100">
                       <p className="font-medium">Starkwell</p>
-                      <p>Email: legal@starkwell.com</p>
+                      <p>Email: legal@starkwellhealth.com</p>
                       <p>Address: Salt Lake City, Utah</p>
                     </div>
                   </section>
