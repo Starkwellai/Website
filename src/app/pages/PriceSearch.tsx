@@ -53,6 +53,7 @@ const POPULAR_SEARCHES = [
   "Screening colonoscopy",
   "Screening mammogram",
   "Physical therapy session",
+  "Therapist",
   "Chest X-ray",
   "EKG (electrocardiogram)",
 ];
@@ -994,6 +995,28 @@ export function PriceSearch() {
                     </button>
                   ))}
                 </div>
+              </div>
+            )}
+
+            {/* Mental health note: shown whenever any result is a mental
+                health service. The prices here are what insurers have
+                agreed to pay, which is not the same as a patient's
+                out-of-pocket cost, and many therapists don't take
+                insurance at all. */}
+            {!selected && (query.trim() || category === "Mental health") &&
+              services.some(s => s.category === "Mental health") && (
+              <div className="mb-4 rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-gray-700">
+                <p className="font-medium text-gray-900 mb-1">About mental health prices</p>
+                <p>
+                  These are the rates insurers have agreed to pay these providers, not
+                  necessarily what you will owe. Many therapists do not take insurance and
+                  set their own self-pay fees, which are not included here. Ask the
+                  provider for your exact cost before you book.
+                </p>
+                <p className="mt-2">
+                  If you or someone you know is in crisis, call or text{" "}
+                  <strong>988</strong> (Suicide &amp; Crisis Lifeline) any time.
+                </p>
               </div>
             )}
 
