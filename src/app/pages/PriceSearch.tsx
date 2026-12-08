@@ -1062,7 +1062,7 @@ export function PriceSearch() {
                           </div>
                         </div>
                         <p className="mt-2 text-xs text-gray-500">
-                          {s.providers.toLocaleString()} contracted providers ·{" "}
+                          {s.providers.toLocaleString()} likely providers ·{" "}
                           typical {formatPrice(s.low_price)}–{formatPrice(s.high_price)}
                           <FullRangeInfo note={fullRangeNote(s.low_price_full, s.high_price_full)} />
                         </p>
