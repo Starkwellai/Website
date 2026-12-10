@@ -1773,7 +1773,7 @@ def _services_rows(
     # blanket-contract row is still reachable, never erased.
     _require_service_summary()
     return q(f"""
-        SELECT service_key, display_name, category, providers,
+        SELECT service_key, display_name, category, providers, providers_basis,
                typical_price, low_price, high_price, low_price_full, high_price_full
         FROM service_summary
         WHERE {' AND '.join(where) or 'TRUE'}
@@ -1891,7 +1891,7 @@ def _services_by_keys(keys: list[str]) -> dict[str, dict]:
         return {}
     _require_service_summary()
     rows = q(f"""
-        SELECT service_key, display_name, category, providers,
+        SELECT service_key, display_name, category, providers, providers_basis,
                typical_price, low_price, high_price, low_price_full, high_price_full
         FROM service_summary
         WHERE service_key IN ({','.join(['?'] * len(keys))})

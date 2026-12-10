@@ -53,6 +53,10 @@ export interface Service {
   display_name: string;
   category: string;
   providers: number;
+  /** What `providers` counts. "matched": providers with Medicare billing history
+   *  or a fitting specialty. "all": too little evidence to tell who performs it,
+   *  so it is everyone with a rate on file. Never call an "all" count "matching". */
+  providers_basis?: "matched" | "all";
   typical_price: number | null;
   /** 5th/95th percentile — the "typical price range" shown by default. */
   low_price: number | null;

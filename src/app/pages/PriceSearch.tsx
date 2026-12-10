@@ -1062,8 +1062,13 @@ export function PriceSearch() {
                           </div>
                         </div>
                         <p className="mt-2 text-xs text-gray-500">
-                          {s.providers.toLocaleString()} matching providers
-                          <TermInfo text="Providers who have billed Medicare for this service, or whose registered specialty fits it. We leave out providers who only appear because an insurer's contract lists the code." />
+                          {s.providers.toLocaleString()}{" "}
+                          {s.providers_basis === "all" ? "providers with a rate on file" : "matching providers"}
+                          <TermInfo
+                            text={s.providers_basis === "all"
+                              ? "Everyone an insurer lists with a rate for this service. We don't yet have enough evidence to tell which of them actually perform it, so this count may include providers who don't."
+                              : "Providers who have billed Medicare for this service, or whose registered specialty fits it. We leave out providers who only appear because an insurer's contract lists the code."}
+                          />
                           {" "}·{" "}
                           typical {formatPrice(s.low_price)}–{formatPrice(s.high_price)}
                           <FullRangeInfo note={fullRangeNote(s.low_price_full, s.high_price_full)} />
