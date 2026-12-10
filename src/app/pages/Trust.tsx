@@ -146,9 +146,9 @@ export function Trust() {
                 <CardContent className="text-center">
                   <p className="text-gray-600">
                     Insurers publish a negotiated rate for everyone in network — including
-                    providers who never perform a given service. We check each price against real
-                    procedure and specialty history before showing it, and label what we couldn&rsquo;t
-                    confirm instead of hiding the gap.
+                    providers who never perform a given service. We check each provider against
+                    Medicare billing history and specialty before counting them, and label what we
+                    couldn&rsquo;t confirm instead of hiding the gap.
                   </p>
                 </CardContent>
               </Card>

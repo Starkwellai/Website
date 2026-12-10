@@ -1062,7 +1062,9 @@ export function PriceSearch() {
                           </div>
                         </div>
                         <p className="mt-2 text-xs text-gray-500">
-                          {s.providers.toLocaleString()} likely providers ·{" "}
+                          {s.providers.toLocaleString()} matching providers
+                          <TermInfo text="Providers who have billed Medicare for this service, or whose registered specialty fits it. We leave out providers who only appear because an insurer's contract lists the code." />
+                          {" "}·{" "}
                           typical {formatPrice(s.low_price)}–{formatPrice(s.high_price)}
                           <FullRangeInfo note={fullRangeNote(s.low_price_full, s.high_price_full)} />
                         </p>
@@ -1434,8 +1436,10 @@ export function PriceSearch() {
                   <Info className="h-4 w-4 mt-0.5 shrink-0" />
                   {facility ? (
                     <p>
-                      Individual providers billing at this address. An insurer rate proves a
-                      provider is <em>in network</em> for a code — not that they perform it.
+                      Individual providers billing at this address. Insurers publish rates by
+                      contract, so a provider can be listed with a rate for a service they rarely
+                      or never perform. The badge on each row shows how much evidence we have
+                      that they do.
                     </p>
                   ) : plan ? (
                     <p>
@@ -1449,8 +1453,9 @@ export function PriceSearch() {
                       Places are grouped by street address. The price shown is the{" "}
                       <strong>median</strong> across everyone with a published rate there, with the
                       range beside it — one low price at a large campus is not the price of going.
-                      &ldquo;Contracted providers&rdquo; are everyone an insurer lists, including
-                      some who never perform this procedure.
+                      &ldquo;Contracted providers&rdquo; counts everyone an insurer lists at an
+                      address, including some who never perform this procedure; the count on each
+                      service card shows only providers we have evidence for.
                       Pick your insurance to see what <em>you</em> would pay.
                     </p>
                   )}
@@ -1464,8 +1469,10 @@ export function PriceSearch() {
                     just above the fold on Home. */}
                 <div className="mb-4 flex items-center gap-1.5 text-xs text-gray-500">
                   <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
-                  Every price here comes from insurers&rsquo; own published rate files —
-                  not estimates, not a survey.
+                  These are the rates insurers have negotiated with providers, taken straight
+                  from their published files. They&rsquo;re not quotes: your final price can
+                  differ with your plan, deductible, and what&rsquo;s actually billed. Use them
+                  to compare options and know what to expect before you call.
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
