@@ -1008,10 +1008,10 @@ export function PriceSearch() {
               <div className="mb-4 rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-gray-700">
                 <p className="font-medium text-gray-900 mb-1">About mental health prices</p>
                 <p>
-                  These are the rates insurers have agreed to pay these providers, not
+                  These are the rates insurers have negotiated with these providers, not
                   necessarily what you will owe. Many therapists do not take insurance and
-                  set their own self-pay fees, which are not included here. Ask the
-                  provider for your exact cost before you book.
+                  set their own self-pay fees, which are not included here. If you plan to
+                  pay yourself, ask the provider what their self-pay fee is.
                 </p>
                 <p className="mt-2">
                   If you or someone you know is in crisis, call or text{" "}
@@ -1475,7 +1475,8 @@ export function PriceSearch() {
                 <div className="mb-4 flex items-center gap-1.5 text-xs text-gray-500">
                   <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
                   These are the rates insurers have negotiated with providers, taken straight
-                  from their published files. They&rsquo;re not quotes: your final price can
+                  from their published files. Each rate is the total price for the service; you
+                  and your plan split it depending on your coverage. They&rsquo;re not quotes: your final price can
                   differ with your plan, deductible, and what&rsquo;s actually billed. Use them
                   to compare options and know what to expect before you call.
                 </div>

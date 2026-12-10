@@ -26,7 +26,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Is Starkwell an insurance company, or can I buy a plan here?",
-    a: "No. Starkwell doesn't sell insurance or negotiate rates — we only help you compare the prices insurers have already agreed to pay. For coverage questions, contact your insurer or a licensed broker.",
+    a: "No. Starkwell doesn't sell insurance or negotiate rates — we only help you compare the prices insurers have already negotiated with providers. For coverage questions, contact your insurer or a licensed broker.",
   },
   {
     q: "What areas does Starkwell cover?",
