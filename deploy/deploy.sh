@@ -25,7 +25,7 @@ rm -f "$PROBE" "$OUT/probe2.stop"
 
 echo "== packaging code"
 tar -czf "$TAR" src api public index.html package.json package-lock.json \
-    vite.config.ts postcss.config.mjs deploy/swap.sh || { echo "SWAP EXIT CODE: 90"; exit 90; }
+    vite.config.ts postcss.config.mjs Dockerfile deploy/swap.sh || { echo "SWAP EXIT CODE: 90"; exit 90; }
 
 echo "== copying to droplet"
 scp -i "$KEY" "$TAR" "$HOST:/root/starkwell-code.tar.gz" || { echo "SWAP EXIT CODE: 91"; exit 91; }
