@@ -175,6 +175,12 @@ CATEGORY_SUMMARY = Path(os.environ.get(
 FACILITY_SERVICES = Path(os.environ.get(
     "STARKWELL_FACILITY_SERVICES",
     "D:/Starkwell/data/reference/facility_service_summary.parquet"))
+# Addresses where >=50% of the registered providers are mental-health or trainee types
+# (build_behavioral_places.py). Used only to label a location that is listed for a physical
+# service with no provider confirmed to perform it - never to hide anything.
+BEHAVIORAL_PLACES = Path(os.environ.get(
+    "STARKWELL_BEHAVIORAL_PLACES",
+    "D:/Starkwell/data/reference/behavioral_places.parquet"))
 # CMS's own National Average Drug Acquisition Cost file — a real national
 # benchmark for what pharmacies pay to acquire a drug, not a retail/patient
 # price. Shown alongside Cost Plus Drugs as a second, differently-sourced
@@ -2243,6 +2249,12 @@ def facility_rows(
                              AND og.city = upper(trim(s.city))
           LEFT JOIN verified_org_at vo ON vo.addr = upper(trim(s.address))
                                       AND vo.city = upper(trim(s.city))"""
+    have_bp = BEHAVIORAL_PLACES.exists()
+    if have_bp:
+        join += f"""
+          LEFT JOIN (SELECT DISTINCT address AS bp_addr, city AS bp_city
+                     FROM read_parquet('{BEHAVIORAL_PLACES.as_posix()}')) bp
+                 ON bp.bp_addr = upper(trim(s.address)) AND bp.bp_city = upper(trim(s.city))"""
 
     # Naming precedence, strongest evidence first:
     #   cms           exact address match against the CMS facility list
@@ -2309,6 +2321,8 @@ def facility_rows(
                max(s.median_rate)     AS high_price_full,
                median(s.pct_of_medicare) AS pct_of_medicare,
                min(s.evidence_rank)   AS best_evidence_rank,
+               count(DISTINCT s.npi) FILTER (WHERE s.evidence IN ('performed', 'peer')) AS confirmed_providers,
+               {"bool_or(bp.bp_addr IS NOT NULL)" if have_bp else "false"} AS _in_behavioral_place,
                any_value(s.lat)       AS lat,
                any_value(s.lng)       AS lng,
                any_value(s.location_grade) AS location_grade
@@ -2324,6 +2338,19 @@ def facility_rows(
         raise HTTPException(404, f"no locations for {service_key}")
     for r in rows:
         r["facility_key"] = _facility_key(r["address"], r["city"])
+
+    # A mental-health clinic that insurers list for a physical service. 6,379 such
+    # (place, service) pairs across 565 services on 2026-12-10: e.g. a behavioral-health
+    # centre listed for knee MRI because a contract names the code. Labelled, never hidden,
+    # and only when nobody at the place is confirmed for this service and the service is
+    # not itself a mental-health one.
+    cat_row = q("SELECT category FROM service_summary WHERE service_key = ?", [service_key])
+    is_mh_service = bool(cat_row) and cat_row[0]["category"] in ("Mental health", "Therapy")
+    for r in rows:
+        r["mental_health_clinic"] = bool(
+            r.pop("_in_behavioral_place", False)
+            and not r.get("confirmed_providers")
+            and not is_mh_service)
 
     # ---- optional: distance from the patient --------------------------------
     # Only computed for location_grade == 'exact'. An 'approximate' row's
@@ -2412,6 +2439,9 @@ def facility_rows(
             # Rank by what the member actually pays, keeping unpriced last.
             rows.sort(key=lambda r: (r.get("your_cost") is None,
                                      r.get("your_cost") or 0))
+
+    # Flagged mental-health clinics go last under every ordering (stable sort).
+    rows.sort(key=lambda r: r["mental_health_clinic"])
 
     return {"service_key": service_key, "count": len(rows), "results": rows}
 

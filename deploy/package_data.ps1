@@ -23,6 +23,7 @@ $Files = @(
     "reference/hospital_stay_prices.parquet",
     "reference/hospital_stay_drg_medicare.parquet",
     "reference/facility_service_summary.parquet",
+    "reference/behavioral_places.parquet",
     "reference/service_summary.parquet",
     "reference/category_summary.parquet",
     "reference/network_rates.parquet",

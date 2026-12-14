@@ -35,6 +35,7 @@ ENV STARKWELL_SLICE=/app/data/serving/service_provider_prices.parquet \
     STARKWELL_SERVICE_SUMMARY=/app/data/reference/service_summary.parquet \
     STARKWELL_CATEGORY_SUMMARY=/app/data/reference/category_summary.parquet \
     STARKWELL_FACILITY_SERVICES=/app/data/reference/facility_service_summary.parquet \
+    STARKWELL_BEHAVIORAL_PLACES=/app/data/reference/behavioral_places.parquet \
     STARKWELL_DRUG_PRICES=/app/data/reference/costplus_drug_prices.csv \
     STARKWELL_NADAC_PRICES=/app/data/reference/nadac_current_rates.csv \
     STARKWELL_NETWORK_RATES=/app/data/reference/network_rates.parquet \

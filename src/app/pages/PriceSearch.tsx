@@ -657,14 +657,20 @@ export function PriceSearch() {
   const sortedFacilities = useMemo(() => {
     const headline = (f: Facility) =>
       plan ? (f.your_cost ?? null) : f.median_price;
-    if (facilitySort === "recommended") return facilities;
+    // Mental-health clinics listed for a physical service (nobody there confirmed
+    // to perform it) always sit last, whatever the sort.
+    const clinicsLast = (list: Facility[]) => [
+      ...list.filter(f => !f.mental_health_clinic),
+      ...list.filter(f => f.mental_health_clinic),
+    ];
+    if (facilitySort === "recommended") return clinicsLast(facilities);
     const withPrice = facilities.filter(f => headline(f) != null);
     const withoutPrice = facilities.filter(f => headline(f) == null);
     withPrice.sort((a, b) => {
       const diff = (headline(a) as number) - (headline(b) as number);
       return facilitySort === "price_asc" ? diff : -diff;
     });
-    return [...withPrice, ...withoutPrice];
+    return clinicsLast([...withPrice, ...withoutPrice]);
   }, [facilities, facilitySort, plan]);
 
   // Same headline number every card already shows, just framed as the gap
@@ -673,7 +679,9 @@ export function PriceSearch() {
   // Needs a real second facility to mean anything; one location has no "or".
   const savingsRange = useMemo(() => {
     const headline = (f: Facility) => plan ? (f.your_cost ?? null) : f.median_price;
-    const priced = facilities.map(headline).filter((p): p is number => p != null);
+    // A mental-health clinic's rate is not a price anyone can get this service for.
+    const priced = facilities.filter(f => !f.mental_health_clinic)
+      .map(headline).filter((p): p is number => p != null);
     if (priced.length < 2) return null;
     const lo = Math.min(...priced), hi = Math.max(...priced);
     return hi > lo ? { lo, hi, diff: hi - lo } : null;
@@ -1503,7 +1511,7 @@ export function PriceSearch() {
                         }}
                         className="w-full text-left rounded-xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                       >
-                        <Card className="bg-white transition hover:border-blue-400">
+                        <Card className={`bg-white transition hover:border-blue-400 ${f.mental_health_clinic ? "opacity-70" : ""}`}>
                           <CardContent className="p-4">
                             <div className="flex items-start justify-between gap-4">
                               <div className="min-w-0">
@@ -1535,6 +1543,15 @@ export function PriceSearch() {
                                   {f.name_source ? `${f.address}, ${f.city}` : f.city}
                                 </p>
                                 <div className="mt-2 flex flex-wrap gap-1.5">
+                                  {f.mental_health_clinic && (
+                                    <Badge
+                                      variant="outline"
+                                      className="bg-gray-50 text-gray-700 border-gray-300"
+                                      title="Most providers registered at this address are mental-health or trainee clinicians, and none is confirmed to perform this service. An insurer contract lists a rate for it, which is not the same as the clinic offering it."
+                                    >
+                                      Mental health clinic · none confirmed for this service
+                                    </Badge>
+                                  )}
                                   <Badge variant="outline" className="bg-white text-gray-600">
                                     {f.providers} contracted {f.providers === 1 ? "provider" : "providers"}
                                   </Badge>

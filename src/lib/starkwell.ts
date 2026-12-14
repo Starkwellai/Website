@@ -152,6 +152,11 @@ export interface Facility {
   high_price_full: number;
   pct_of_medicare: number | null;
   best_evidence_rank: number;
+  /** Providers at this location who billed Medicare for the service or match its specialty. */
+  confirmed_providers?: number;
+  /** A mental-health clinic that an insurer contract lists for a physical service, with nobody
+   *  there confirmed to perform it. Labelled and sorted last, never hidden. */
+  mental_health_clinic?: boolean;
   lat: number | null;
   lng: number | null;
   location_grade: LocationGrade | null;
