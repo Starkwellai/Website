@@ -75,10 +75,14 @@ fi
 echo "== 6/6 checking the live site"
 LIVE=$(curl -s -m 20 https://starkwellhealth.com/api/health)
 echo "$LIVE"
-WANT=$(python -c "import duckdb;print(duckdb.sql(\"select count(*) from read_parquet('$PIPE/data/serving/service_provider_prices.parquet')\").fetchone()[0])")
+PIPE_WIN=$(cygpath -m "$PIPE")   # python on Windows does not understand /d/... paths
+WANT=$(python -c "import duckdb;print(duckdb.sql(\"select count(*) from read_parquet('$PIPE_WIN/data/serving/service_provider_prices.parquet')\").fetchone()[0])")
+if ! [[ "$WANT" =~ ^[0-9]+$ ]]; then
+  echo "could not read the expected row count from the gated data ('$WANT') - not marking this as verified"; exit 8
+fi
 case "$LIVE" in
-  *"\"n\":$WANT"*) echo "live row count matches the gated data ($WANT)"
-                   python "$PIPE/data_gate.py" --save-baseline ;;
+  *"\"n\":$WANT,"*) echo "live row count matches the gated data ($WANT)"
+                    python "$PIPE_WIN/data_gate.py" --save-baseline ;;
   *) echo "LIVE ROW COUNT DOES NOT MATCH THE GATED DATA ($WANT) - check the site; roll back with: IMAGE=starkwell:rollback-<ts> bash deploy/swap.sh"; exit 7 ;;
 esac
 echo "done"
