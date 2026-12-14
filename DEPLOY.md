@@ -331,3 +331,24 @@ sends `www` and plain `http://` (including the bare IP) to
 
 - **Domain + HTTPS**: done 2026-10-07, see the "HTTPS" section above.
 - Everything above stays at **$6/month total** with no domain.
+
+## Shipping new price data (with the data gate)
+
+Use `bash deploy/ship_data.sh` from the repo root in Git Bash. It does, in order: run the data gate,
+package the data, back up the live data file on the server, upload with a checksum, build and swap
+the container (`deploy.sh`), check the live row count against the gated data, and save a new baseline.
+`--dry-run` stops after the gate and packaging; `--focus key1,key2` prints a detail card for new or
+changed services (who counts as matching, evidence mix, price range).
+
+The gate is `D:\Starkwell\data_gate.py`. **A FAIL blocks the upload.** FAILs are known kinds of wrong
+number or broken link (dummy rates such as $99,999.98, trainees matched by inference, duplicate or
+missing headline rows, stale summaries, old city spellings, a stale places table). WARNs do not block
+but are listed: mental-health clinicians counted as matching, odd price spreads, big changes against the
+data that is live now, mental-health-heavy places the label table misses. A reviewed warning or failure can be waived
+with a reason in `D:\Starkwell\gate_exceptions.json`; waived items still appear in the report.
+Reports are kept in `D:\Starkwell\gate_reports\`. Every check exists because that kind of problem
+reached the live site once; when you find a new kind, add a check.
+
+Adding or changing a service: edit `shoppable_services.py`, rebuild (build_shoppable, build_serving
+--services, build_service_summary, build_facility_services, build_cash_layer, build_behavioral_places),
+then `bash deploy/ship_data.sh --dry-run --focus <the new keys>` and read the cards before shipping.
