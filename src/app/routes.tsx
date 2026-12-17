@@ -32,6 +32,7 @@ import { ProviderLogin } from "./pages/ProviderLogin";
 import { AdminClaims } from "./pages/AdminClaims";
 import { ProviderVerificationPending } from "./pages/ProviderVerificationPending";
 import { DatabaseScan } from "./pages/DatabaseScan";
+import { SpendingAccounts } from "./pages/SpendingAccounts";
 
 export const router = createBrowserRouter([
   {
@@ -102,6 +103,10 @@ export const router = createBrowserRouter([
   {
     path: "/help",
     element: <Help />,
+  },
+  {
+    path: "/hsa-fsa",
+    element: <SpendingAccounts />,
   },
   {
     path: "/new-patient-guide",

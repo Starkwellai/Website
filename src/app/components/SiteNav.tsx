@@ -26,6 +26,7 @@ const LINKS: NavLink[] = [
   { label: "For Providers", to: "/providers" },
   { label: "Compare Prices", to: "/prices" },
   { label: "Hospital Stays", to: "/hospital-stays" },
+  { label: "HSA / FSA Guide", to: "/hsa-fsa" },
   { label: "Saved", to: "/saved" },
   { label: "Utah Hub", to: "/utah" },
   { label: "About", to: "/about" },
